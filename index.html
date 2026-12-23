@@ -1,0 +1,837 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Explore the World</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px #00000010;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #0891b2;
+        }
+
+        .logo span {
+            color: #f97316;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #0891b2;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            padding: 13px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0e7490;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 85vh;
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85');
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 75px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .hero .btn {
+            background: #f97316;
+            padding: 16px 35px;
+        }
+
+        .hero .btn:hover {
+            background: #ea580c;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Common Section */
+
+        section {
+            padding: 80px 7%;
+            scroll-margin-top: 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        /* Destination Cards */
+
+        .card-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px #00000012;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px #00000020;
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .price {
+            color: #0891b2;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Tour Packages */
+
+        .packages {
+            background: #ecfeff;
+        }
+
+        .package {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .package:hover {
+            transform: translateY(-8px);
+            border-color: #0891b2;
+        }
+
+        .package h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .package .price {
+            font-size: 35px;
+        }
+
+        .package ul {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .package li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .popular {
+            border: 2px solid #0891b2;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f97316;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        /* About Section */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .about h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            color: #64748b;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        /* Statistics */
+
+        .stats {
+            background: #0e7490;
+            color: white;
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            text-align: center;
+            padding: 50px 7%;
+        }
+
+        .stat h2 {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        /* Booking Form */
+
+        .booking {
+            background: #f1f5f9;
+        }
+
+        form {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000010;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #0891b2;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        form .btn {
+            width: 100%;
+        }
+
+        .form-note {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 50px 7% 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 35px;
+        }
+
+        footer h3 {
+            margin-bottom: 20px;
+            color: #22d3ee;
+        }
+
+        footer p,
+        footer a {
+            color: #cbd5e1;
+            line-height: 1.9;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #22d3ee;
+        }
+
+        .copyright {
+            border-top: 1px solid #334155;
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive Design */
+
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+                position: relative;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about img {
+                height: 300px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            form {
+                padding: 22px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <div class="logo">Travel<span>Go</span></div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+            <a href="#booking" class="btn">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+
+            <p>
+                Explore beautiful destinations, experience new
+                cultures and create unforgettable memories
+                around the world.
+            </p>
+
+            <a href="#destinations" class="btn">
+                Explore Destinations
+            </a>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+
+    <section id="destinations">
+
+        <div class="section-title">
+            <h2>Popular Destinations</h2>
+            <p>Discover some of the world's most beautiful places.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+                     alt="Paris">
+
+                <div class="card-content">
+                    <h3>Paris, France</h3>
+                    <p>
+                        Discover romantic streets, historic
+                        landmarks and the beautiful Eiffel Tower.
+                    </p>
+
+                    <div class="price">₹89,999</div>
+
+                    <a href="#booking" class="btn">Book Trip</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80"
+                     alt="Maldives">
+
+                <div class="card-content">
+                    <h3>Maldives</h3>
+                    <p>
+                        Relax on white sandy beaches surrounded
+                        by crystal-clear blue water.
+                    </p>
+
+                    <div class="price">₹65,999</div>
+
+                    <a href="#booking" class="btn">Book Trip</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"
+                     alt="Tokyo">
+
+                <div class="card-content">
+                    <h3>Tokyo, Japan</h3>
+                    <p>
+                        Experience Japanese culture, delicious
+                        food and futuristic city life.
+                    </p>
+
+                    <div class="price">₹95,999</div>
+
+                    <a href="#booking" class="btn">Book Trip</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
+                     alt="Bali">
+
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>
+                        Explore tropical forests, beautiful
+                        temples and peaceful beaches.
+                    </p>
+
+                    <div class="price">₹45,999</div>
+
+                    <a href="#booking" class="btn">Book Trip</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tour Packages -->
+
+    <section class="packages" id="packages">
+
+        <div class="section-title">
+            <h2>Our Travel Packages</h2>
+            <p>Choose a package that suits your adventure.</p>
+        </div>
+
+        <div class="card-container">
+
+            <div class="package">
+                <h3>Basic Package</h3>
+                <div class="price">₹19,999</div>
+
+                <ul>
+                    <li>3 Days / 2 Nights</li>
+                    <li>Standard Hotel</li>
+                    <li>Daily Breakfast</li>
+                    <li>Local Sightseeing</li>
+                    <li>Travel Assistance</li>
+                </ul>
+
+                <a href="#booking" class="btn">Choose Plan</a>
+            </div>
+
+            <div class="package popular">
+                <span class="tag">Most Popular</span>
+
+                <h3>Standard Package</h3>
+                <div class="price">₹39,999</div>
+
+                <ul>
+                    <li>5 Days / 4 Nights</li>
+                    <li>4-Star Hotel</li>
+                    <li>Breakfast and Dinner</li>
+                    <li>Airport Transfers</li>
+                    <li>Professional Tour Guide</li>
+                </ul>
+
+                <a href="#booking" class="btn">Choose Plan</a>
+            </div>
+
+            <div class="package">
+                <h3>Premium Package</h3>
+                <div class="price">₹79,999</div>
+
+                <ul>
+                    <li>7 Days / 6 Nights</li>
+                    <li>5-Star Luxury Hotel</li>
+                    <li>All Meals Included</li>
+                    <li>Private Transportation</li>
+                    <li>24/7 Travel Assistance</li>
+                </ul>
+
+                <a href="#booking" class="btn">Choose Plan</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Us -->
+
+    <section class="about" id="about">
+
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=80"
+             alt="Travel adventure">
+
+        <div>
+            <h2>Travel Beyond Boundaries</h2>
+
+            <p>
+                TravelGo is a travel website designed to help
+                you discover amazing destinations and enjoy
+                unforgettable experiences.
+            </p>
+
+            <p>
+                From relaxing beach holidays to exciting
+                mountain adventures, explore travel packages
+                designed for different budgets and interests.
+            </p>
+
+            <a href="#packages" class="btn">View Packages</a>
+        </div>
+
+    </section>
+
+    <!-- Travel Highlights -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <h2>4+</h2>
+            <p>Featured Destinations</p>
+        </div>
+
+        <div class="stat">
+            <h2>3</h2>
+            <p>Travel Packages</p>
+        </div>
+
+        <div class="stat">
+            <h2>7</h2>
+            <p>Days of Adventure</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Premium Assistance</p>
+        </div>
+
+    </section>
+
+    <!-- Booking Section -->
+
+    <section class="booking" id="booking">
+
+        <div class="section-title">
+            <h2>Book Your Dream Vacation</h2>
+            <p>Fill in your travel details below.</p>
+        </div>
+
+        <form>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+
+                    <select id="destination" required>
+                        <option value="">Select Destination</option>
+                        <option>Paris</option>
+                        <option>Maldives</option>
+                        <option>Tokyo</option>
+                        <option>Bali</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Travel Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travelers">Number of Travelers</label>
+                    <input type="number" id="travelers"
+                           min="1" max="20" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="package">Travel Package</label>
+
+                    <select id="package" required>
+                        <option value="">Select Package</option>
+                        <option>Basic Package</option>
+                        <option>Standard Package</option>
+                        <option>Premium Package</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Requirements</label>
+
+                <textarea id="message" rows="5"
+                          placeholder="Tell us about your travel plans">
+                </textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                Submit Booking
+            </button>
+
+            <p class="form-note">
+                Demo form only. Online booking is not yet connected.
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer id="contact">
+
+        <div class="footer-container">
+
+            <div>
+                <h3>TravelGo</h3>
+                <p>
+                    Explore the world and create memories
+                    that last a lifetime.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <p><a href="#home">Home</a></p>
+                <p><a href="#destinations">Destinations</a></p>
+                <p><a href="#packages">Packages</a></p>
+                <p><a href="#about">About Us</a></p>
+            </div>
+
+            <div>
+                <h3>Destinations</h3>
+                <p>Paris, France</p>
+                <p>Maldives</p>
+                <p>Tokyo, Japan</p>
+                <p>Bali, Indonesia</p>
+            </div>
+
+            <div>
+                <h3>Contact Us</h3>
+                <p>Mumbai, India</p>
+                <p>Email: info@example.com</p>
+                <p>Monday - Saturday</p>
+                <p>9:00 AM - 6:00 PM</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 TravelGo. All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>
